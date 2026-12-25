@@ -16,6 +16,7 @@ $Query = "SELECT COUNT(*) FROM Device WHERE etat = 'en ligne'";
 $result = mysqli_query($con, $Query);
 $row = mysqli_fetch_assoc($result);
 $online = $row["COUNT(*)"];
+echo $online;
 
 
 $Query = "SELECT COUNT(*) FROM Device WHERE etat = 'hors ligne'";
@@ -25,32 +26,17 @@ $hors_ligne = $row["COUNT(*)"];
 
  $Query ="SELECT 
  Device.name AS dev_name,
+ Device.id_device,
  Device.etat,
  Device.serie,
  location.name AS loc_name
      FROM Device inner join location ON location.id_location = Device.id_loct";
- $result = mysqli_query($con,$Query);
- $row = mysqli_fetch_assoc($result);
- 
- 
+ $result = mysqli_query($con,$Query); 
+ ?>
 
 //var_dump($result);
 
-
-// $row = [
-//     "id_device" => "1",
-//     "name" => "Device1", 
-//     "serie" => "SN-1001" ,
-//     "etat" => "En ligne",
-//     "id_loct"=> "1" 
-// ];
-
-
-// for ($i = 0; $i < mysqli_num_rows($result); $i++) {
-//     $row = mysqli_fetch_assoc($result);
-//     echo $row["name"] . "<br>";
-// }
-// ?>
+ 
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -80,6 +66,9 @@ $hors_ligne = $row["COUNT(*)"];
 
                 <a href="#" class="text-slate-500 hover:text-blue-700 transition">
                     Équipements
+                </a>
+                 <a href="form.php" class="text-slate-500 hover:text-blue-700 transition">
+                    ajouter
                 </a>
             </nav>
 
@@ -185,8 +174,22 @@ $hors_ligne = $row["COUNT(*)"];
                                      <?php echo $row['etat']?>
                                 </span>
                             </td>
-                            <td class="px-6 py-4 font-medium text-slate-800"><?php echo $row['loc_name']?></td>
-                        </tr>
+                            <td class="px-6 py-4 font-medium text-slate-800"><?php echo $row['loc_name']?> 
+                            <td> 
+
+                           <form action="delete.php"  method="POST">
+                             <input type="hidden" name="id_dev" value="<?php echo $row['id_device']?>">
+                             <button  type="submit" >suprimer</button>
+                           </form>
+                           </td>
+
+                           <td>
+                            <form action="modif.php" method="POST">
+                             <input type="hidden" name="id_dev" value="<?php echo $row['id_device']?>">
+                             <button  type="submit" >modification</button>
+                            </form>
+                           </td>
+                        </tr>  
  
                         <?php  }?>
                     </tbody>

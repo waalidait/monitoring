@@ -11,14 +11,14 @@ name varchar(120),
 etat enum('en ligne','hors ligne','en maintenance'),
 serie varchar(50) unique, 
 id_loct int,
-foreign key(id_loct) REFERENCES location(id_location) 
+foreign key(id_loct) REFERENCES location(id_location)  ON DELETE CASCADE
 );
 create table capteur(
 id_capteur int not null auto_increment primary key,
 name varchar(20),
 type enum('Capteur de température','Capteur de humidité', 'Capteur de mouvement', 'Capteur de pression','Capteur de luminosité'),
 id_dev int,
-foreign key(id_dev) REFERENCES Device(id_device)
+foreign key(id_dev) REFERENCES Device(id_device) ON DELETE CASCADE
 );
 
 create table Measurements(
@@ -26,7 +26,7 @@ id_mes int not null auto_increment primary key,
 valeur_mesure decimal(10,2) ,
 date_heure DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 id_cpt int,
-foreign key(id_cpt) REFERENCES capteur(id_capteur)
+foreign key(id_cpt) REFERENCES capteur(id_capteur) ON DELETE CASCADE
 );
 
 create table Groupes(
@@ -39,8 +39,8 @@ description varchar(200)
 create table groupetodevice(
 id_seconddevice  int,
 id_secondgrps  int,
-foreign key (id_seconddevice) references Device(id_device),
-foreign key (id_secondgrps) references Groupes(id_grp)
+foreign key (id_seconddevice) references Device(id_device) ON DELETE CASCADE, 
+foreign key (id_secondgrps) references Groupes(id_grp) ON DELETE CASCADE
 );
 
 
