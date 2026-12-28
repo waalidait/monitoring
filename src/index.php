@@ -1,11 +1,5 @@
 <? 
-try{
- $con = mysqli_connect("database","iot_user","iot_password","iot_platform");
-}catch(Exception $e){
-    // Check connection
-echo "Failed to connect to MySQL: " . $e->getMessage();
-exit();
-}
+include 'conn.php';
 
 $Query = "SELECT count(*) from Device";
 $result = mysqli_query($con, $Query);
@@ -18,12 +12,11 @@ $row = mysqli_fetch_assoc($result);
 $online = $row["COUNT(*)"];
 echo $online;
 
-
 $Query = "SELECT COUNT(*) FROM Device WHERE etat = 'hors ligne'";
 $result = mysqli_query($con, $Query);
 $row = mysqli_fetch_assoc($result);
 $hors_ligne = $row["COUNT(*)"];
-
+/
  $Query ="SELECT 
  Device.name AS dev_name,
  Device.id_device,
@@ -31,9 +24,9 @@ $hors_ligne = $row["COUNT(*)"];
  Device.serie,
  location.name AS loc_name
      FROM Device inner join location ON location.id_location = Device.id_loct";
- $result = mysqli_query($con,$Query); 
+ $result = mysqli_query($con,$Query);
  ?>
-
+ 
 //var_dump($result);
 
  

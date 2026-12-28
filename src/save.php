@@ -27,23 +27,4 @@
  header('Location:index.php');
  }
 
-// $conn = mysqli_connect("database","iot_user","iot_password","iot_platform");
-// if(!$conn){
-//     echo "error";
-// }
- 
- 
-
-//      $Query ="INSERT INTO Device (name,etat,serie,id_loct ) VALUE('$name','$etat','$serie','$loc')";
-//      $result = mysqli_query($conn, $Query);
-
-//     //   if ($result) {
-//     //     echo "Appareil ajouté avec succès";
-//     // }
-// }
- 
-//  $Query = "SELECT * FROM location";
-//  $result = mysqli_query($conn,$Query);
-//  $row_lentgh = mysqli_num_rows($result);
-
  ?>
