@@ -63,7 +63,13 @@ if($_SERVER['REQUEST_METHOD'] ==='POST'){
 
               
             </div>
-
+            <div>
+                <select name="etat" id="">
+                    <option value="en ligne" <?php if($row['etat'] =='en ligne') echo 'selected'; ?>>en ligne</option>
+                    <option value="hors ligne" <?php if($row['etat'] =='hors ligne') echo 'selected'; ?>>hors ligne</option>
+                    <option value="en maintenance" <?php if($row['etat'] =='en maintenance') echo 'selected'; ?>>en maintenance</option>
+                </select>
+            </div>
             <div class="flex items-center gap-3 pt-4">
 
                 <button type="submit"

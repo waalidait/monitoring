@@ -16,7 +16,7 @@ $Query = "SELECT COUNT(*) FROM Device WHERE etat = 'hors ligne'";
 $result = mysqli_query($con, $Query);
 $row = mysqli_fetch_assoc($result);
 $hors_ligne = $row["COUNT(*)"];
-/
+
  $Query ="SELECT 
  Device.name AS dev_name,
  Device.id_device,
@@ -38,7 +38,7 @@ $hors_ligne = $row["COUNT(*)"];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IoT Platform - Dashboard</title>
 
-    <!-- Tailwind CSS -->
+    
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
